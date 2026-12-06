@@ -1,4 +1,5 @@
 # WR-330 persistent root telnet — PoC
+![Logo](dalogo.jpeg)
 
 ## Target
 
