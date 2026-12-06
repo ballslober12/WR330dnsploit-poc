@@ -1,9 +1,5 @@
 # WR-330 persistent root telnet — PoC
 
-> **Authorized testing only.** This code is published for security research
-> and for owners of the affected device. Do not run it against equipment you
-> do not own or have permission to test.
-
 ## Target
 
 - WRTech **WR-330** IPTV set-top / router, Ufanet-branded (Amlogic S805)
@@ -55,7 +51,7 @@ passwordless root shell that survives reboots. No other file is changed.
    `WRT.Exec()`, and port 23 opens:
 
    ```sh
-   telnet <router-ip>
+   telnet <theiptv-ip>
    # id
    uid=0(root) gid=0(root) groups=0(root)
    ```
@@ -87,7 +83,7 @@ sudo nft add rule ip wr330 pre ip saddr <router-ip> tcp dport 80 redirect to :80
 | --- | --- |
 | `exploit.py` | DNS spoofer, HTTP server, result beacon |
 | `portal.html` | Payload page served to the device |
-| `docs/technical.md` | Reverse-engineering notes and exploit chain |
+| `technical.md` | Reverse-engineering notes and exploit chain |
 | `cleanup.sh` | Removes host-side nft rules and stops the PoC |
 
 ## Uninstall on the device
